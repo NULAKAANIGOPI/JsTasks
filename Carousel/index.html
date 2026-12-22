@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            width: 400px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        #myImg {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 15px 5px 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Image Carousel</h2>
+        <img id="myImg" height="500" width="400">
+        <div>
+            <button onclick="handlePrevious()"> < PreviousImage</button>
+            <button onclick="handleNext()">NextImage > </button>
+        </div>
+    </div>
+
+    <script>
+
+        let images = [
+            "assets/car1.avif",
+            "assets/car2.avif",
+            "assets/car3.avif",
+            "assets/car4.avif",
+            "assets/car5.avif",
+            "assets/car6.avif",
+            "assets/car7.avif"
+        ];
+        let index = 0;
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("myImg").src = images[index];
+        });
+        function handleNext() {
+            index++;
+            if (index > images.length - 1) {
+                index = 0;
+                document.getElementById("myImg").src = images[index];
+            }
+            document.getElementById("myImg").src = images[index];
+            console.log("Next :", index);
+        }
+        function handlePrevious() {
+            index--;
+            if (index < 0) {
+                index = images.length - 1;
+                document.getElementById("myImg").src = images[index];
+            }
+            document.getElementById("myImg").src = images[index];
+            console.log("Previous :", index);
+        }
+    </script>
+</body>
+
+</html>
